@@ -1,0 +1,28 @@
+replicaCount: 2
+
+image:
+  repository: anastasiya63847/k8s # Твой логин на DockerHub
+  pullPolicy: IfNotPresent
+  tag: "latest" # Будет меняться пайплайном
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: "nginx"
+  hosts:
+    - host: myapp.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
